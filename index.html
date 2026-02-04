@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Surat - Premium Dental Care in Tashkent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF7F2;
+            --sage: #8B9E8A;
+            --deep-green: #3A4F3F;
+            --gold: #C5A572;
+            --charcoal: #2A2A2A;
+            --white: #FFFFFF;
+            --light-sage: #B8C7B7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Elements */
+        .bg-decoration {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle-1 {
+            background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-circle-2 {
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            bottom: -300px;
+            left: -300px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--sage);
+            background: transparent;
+            color: var(--charcoal);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: var(--light-sage);
+        }
+
+        .lang-btn.active {
+            background: var(--sage);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--deep-green);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-text .accent {
+            color: var(--gold);
+            display: block;
+            font-size: 4rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--deep-green);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(58, 79, 63, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(58, 79, 63, 0.4);
+            background: var(--sage);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-green);
+            border: 2px solid var(--sage);
+        }
+
+        .btn-secondary:hover {
+            background: var(--sage);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--sage), var(--gold), var(--sage));
+        }
+
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--sage);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .info-item strong {
+            color: var(--deep-green);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: var(--white);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(139, 158, 138, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--gold) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--sage);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--white);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--charcoal);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .price-note {
+            font-size: 0.85rem;
+            color: var(--sage);
+            margin-top: 0.5rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--deep-green) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials .section-header h2 {
+            color: var(--white);
+        }
+
+        .testimonials .section-header p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--deep-green);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: var(--cream);
+        }
+
+        .contact-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(139, 158, 138, 0.2);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-sage);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--deep-green);
+        }
+
+        .contact-details h4 {
+            color: var(--deep-green);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        .contact-details a {
+            color: var(--sage);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--sage);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .social-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .hours-table {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .hours-table h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 2rem;
+        }
+
+        .hours-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(139, 158, 138, 0.2);
+        }
+
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 600;
+            color: var(--deep-green);
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--charcoal);
+        }
+
+        .day-hours {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .open-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--sage);
+            color: var(--white);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .availability-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--sage), var(--gold));
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-green);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .language-switcher {
+                gap: 0.25rem;
+            }
+
+            .lang-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-text .accent {
+                font-size: 3rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Dr. Surat</div>
+            <ul class="nav-links">
+                <li><a href="#home" data-translate="nav_home">Home</a></li>
+                <li><a href="#services" data-translate="nav_services">Services</a></li>
+                <li><a href="#contact" data-translate="nav_contact">Contact</a></li>
+                <li><a href="#testimonials" data-translate="nav_reviews">Reviews</a></li>
+            </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="changeLanguage('en')" data-lang="en">EN</button>
+                <button class="lang-btn" onclick="changeLanguage('ru')" data-lang="ru">RU</button>
+                <button class="lang-btn" onclick="changeLanguage('uz')" data-lang="uz">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span data-translate="hero_title1">Your Smile,</span> <span class="accent" data-translate="hero_title2">Our Priority</span>
+                </h1>
+                <p data-translate="hero_description">Experience exceptional dental care with the most experienced and caring professionals in Tashkent. We're committed to providing world-class treatment in a welcoming, state-of-the-art environment.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary" data-translate="btn_book">Book Appointment</a>
+                    <a href="#services" class="btn btn-secondary" data-translate="btn_services">Our Services</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <h3 data-translate="visit_us">Visit Us Today</h3>
+                    <div class="info-item">
+                        <svg class="info-icon" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <div>
+                            <strong data-translate="location">Location</strong>
+                            <p>KATTA OLMAZOR MFY 9<br>Tashkent, Tashkent Region</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <svg class="info-icon" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <div>
+                            <strong data-translate="phone">Phone</strong>
+                            <p><a href="tel:+998956333666">+998 95 633 36 66</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <svg class="info-icon" viewBox="0 0 24 24">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                        <div>
+                            <strong data-translate="hours">Hours</strong>
+                            <p data-translate="hours_247">Open 24/7<br>Every Day of the Week</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services reveal" id="services">
+        <div class="section-header">
+            <h2 data-translate="services_title">Our Services</h2>
+            <p data-translate="services_subtitle">Comprehensive dental care tailored to your needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l-5.5 9h11z"/>
+                        <circle cx="12" cy="17" r="3"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service1_title">General Dentistry</h3>
+                <p data-translate="service1_desc">Routine checkups, cleanings, and preventive care to maintain your oral health and catch issues early.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 150,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service2_title">Cosmetic Dentistry</h3>
+                <p data-translate="service2_desc">Transform your smile with teeth whitening, veneers, and cosmetic treatments designed to boost your confidence.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 500,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service3_title">Restorative Care</h3>
+                <p data-translate="service3_desc">Fillings, crowns, bridges, and implants to restore function and aesthetics to damaged or missing teeth.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 300,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service4_title">Emergency Care</h3>
+                <p data-translate="service4_desc">Available 24/7 for dental emergencies, providing immediate relief and treatment when you need it most.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 200,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service5_title">Orthodontics</h3>
+                <p data-translate="service5_desc">Straighten your teeth with modern orthodontic solutions including braces and clear aligners.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 2,500,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                    </svg>
+                </div>
+                <h3 data-translate="service6_title">Pediatric Dentistry</h3>
+                <p data-translate="service6_desc">Gentle, specialized care for children to ensure healthy smiles from an early age.</p>
+                <div class="service-price">
+                    <span data-translate="from">from</span> 100,000 <span data-translate="currency">UZS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact reveal" id="contact">
+        <div class="section-header">
+            <h2 data-translate="contact_title">Get In Touch</h2>
+            <p data-translate="contact_subtitle">We're here to answer your questions and schedule your visit</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3 data-translate="contact_info">Contact Information</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-translate="address">Address</h4>
+                        <p>KATTA OLMAZOR MFY 9<br>Tashkent, Tashkent Region<br><span data-translate="country">Uzbekistan</span></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-translate="phone">Phone</h4>
+                        <p><a href="tel:+998956333666">+998 95 633 36 66</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-translate="social_media">Social Media</h4>
+                        <div class="social-links">
+                            <a href="https://t.me/dr_Suratstom" target="_blank" class="social-btn" aria-label="Telegram">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.91 1.21-5.41 3.56-.51.35-.98.52-1.39.51-.46-.01-1.34-.26-1.99-.47-.8-.26-1.43-.39-1.38-.83.03-.23.36-.47.98-.72 3.85-1.68 6.43-2.79 7.73-3.34 3.68-1.53 4.45-1.8 4.95-1.8.11 0 .35.03.51.17.13.12.17.27.19.38.01.06.03.24.01.37z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/dr_suratstom/" target="_blank" class="social-btn" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2m-.2 2C5.6 4 4 5.6 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8c2 0 3.6-1.6 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6m9.65 1.5c.7 0 1.25.56 1.25 1.25S17.95 8 17.25 8s-1.25-.56-1.25-1.25.56-1.25 1.25-1.25M12 7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5m0 2c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hours-table">
+                <h3 data-translate="opening_hours">Opening Hours</h3>
+                <table>
+                    <tr>
+                        <td data-translate="monday">Monday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="tuesday">Tuesday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="wednesday">Wednesday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="thursday">Thursday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="friday">Friday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="saturday">Saturday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                    <tr>
+                        <td data-translate="sunday">Sunday</td>
+                        <td><div class="day-hours"><span class="open-badge">24/7</span></div></td>
+                    </tr>
+                </table>
+                <div class="availability-badge" data-translate="emergency_available">✓ Available 24/7 for Emergency Care</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section reveal">
+        <div class="map-container">
+            <div class="section-header">
+                <h2 data-translate="find_us">Find Us</h2>
+                <p data-translate="map_subtitle">Visit our clinic at the heart of Tashkent</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.2755897869584!2d69.2401!3d41.3111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE4JzQwLjAiTiA2OcKwMTQnMjQuNCJF!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials reveal" id="testimonials">
+        <div class="section-header">
+            <h2 data-translate="testimonials_title">What Our Patients Say</h2>
+            <p data-translate="testimonials_subtitle">Real experiences from real people</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text" data-translate="review1">"I'm satisfied with quality of experience, sanitation of rooms and tools. Especially the degree of service is so valuable."</p>
+                <p class="testimonial-author">— Zebiniso Olimova</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text" data-translate="review2">"The doctors are very experienced and great. They explain their work. I've never seen anything like this anywhere else."</p>
+                <p class="testimonial-author">— Shakhnoza Abdukadirova</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text" data-translate="review3">"A good clinic. The doctors are also pleasant and do their job wonderfully."</p>
+                <p class="testimonial-author">— Northern Lights</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text" data-translate="review4">"They do everything perfectly."</p>
+                <p class="testimonial-author">— Shomurod Tuksonov</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dr. Surat <span data-translate="footer_clinic">Dental Clinic</span>. <span data-translate="footer_rights">All rights reserved</span>.</p>
+        <p data-translate="footer_tagline">Premium Dental Care in Tashkent</p>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_contact: "Contact",
+                nav_reviews: "Reviews",
+                hero_title1: "Your Smile,",
+                hero_title2: "Our Priority",
+                hero_description: "Experience exceptional dental care with the most experienced and caring professionals in Tashkent. We're committed to providing world-class treatment in a welcoming, state-of-the-art environment.",
+                btn_book: "Book Appointment",
+                btn_services: "Our Services",
+                visit_us: "Visit Us Today",
+                location: "Location",
+                phone: "Phone",
+                hours: "Hours",
+                hours_247: "Open 24/7<br>Every Day of the Week",
+                services_title: "Our Services",
+                services_subtitle: "Comprehensive dental care tailored to your needs",
+                service1_title: "General Dentistry",
+                service1_desc: "Routine checkups, cleanings, and preventive care to maintain your oral health and catch issues early.",
+                service2_title: "Cosmetic Dentistry",
+                service2_desc: "Transform your smile with teeth whitening, veneers, and cosmetic treatments designed to boost your confidence.",
+                service3_title: "Restorative Care",
+                service3_desc: "Fillings, crowns, bridges, and implants to restore function and aesthetics to damaged or missing teeth.",
+                service4_title: "Emergency Care",
+                service4_desc: "Available 24/7 for dental emergencies, providing immediate relief and treatment when you need it most.",
+                service5_title: "Orthodontics",
+                service5_desc: "Straighten your teeth with modern orthodontic solutions including braces and clear aligners.",
+                service6_title: "Pediatric Dentistry",
+                service6_desc: "Gentle, specialized care for children to ensure healthy smiles from an early age.",
+                from: "from",
+                currency: "UZS",
+                contact_title: "Get In Touch",
+                contact_subtitle: "We're here to answer your questions and schedule your visit",
+                contact_info: "Contact Information",
+                address: "Address",
+                country: "Uzbekistan",
+                social_media: "Social Media",
+                opening_hours: "Opening Hours",
+                monday: "Monday",
+                tuesday: "Tuesday",
+                wednesday: "Wednesday",
+                thursday: "Thursday",
+                friday: "Friday",
+                saturday: "Saturday",
+                sunday: "Sunday",
+                emergency_available: "✓ Available 24/7 for Emergency Care",
+                find_us: "Find Us",
+                map_subtitle: "Visit our clinic at the heart of Tashkent",
+                testimonials_title: "What Our Patients Say",
+                testimonials_subtitle: "Real experiences from real people",
+                review1: "I'm satisfied with quality of experience, sanitation of rooms and tools. Especially the degree of service is so valuable.",
+                review2: "The doctors are very experienced and great. They explain their work. I've never seen anything like this anywhere else.",
+                review3: "A good clinic. The doctors are also pleasant and do their job wonderfully.",
+                review4: "They do everything perfectly.",
+                footer_clinic: "Dental Clinic",
+                footer_rights: "All rights reserved",
+                footer_tagline: "Premium Dental Care in Tashkent"
+            },
+            ru: {
+                nav_home: "Главная",
+                nav_services: "Услуги",
+                nav_contact: "Контакты",
+                nav_reviews: "Отзывы",
+                hero_title1: "Ваша улыбка,",
+                hero_title2: "Наш приоритет",
+                hero_description: "Испытайте исключительную стоматологическую помощь с самыми опытными и заботливыми профессионалами в Ташкенте. Мы стремимся предоставлять лечение мирового класса в гостеприимной, современной обстановке.",
+                btn_book: "Записаться",
+                btn_services: "Наши услуги",
+                visit_us: "Посетите нас сегодня",
+                location: "Адрес",
+                phone: "Телефон",
+                hours: "Часы работы",
+                hours_247: "Открыто 24/7<br>Каждый день недели",
+                services_title: "Наши услуги",
+                services_subtitle: "Комплексная стоматологическая помощь для ваших нужд",
+                service1_title: "Общая стоматология",
+                service1_desc: "Регулярные осмотры, чистка и профилактический уход для поддержания здоровья полости рта.",
+                service2_title: "Косметическая стоматология",
+                service2_desc: "Преобразите свою улыбку с помощью отбеливания зубов, виниров и косметических процедур.",
+                service3_title: "Восстановительная помощь",
+                service3_desc: "Пломбы, коронки, мосты и имплантаты для восстановления функции и эстетики зубов.",
+                service4_title: "Экстренная помощь",
+                service4_desc: "Доступны 24/7 для стоматологических экстренных случаев, обеспечивая немедленное облегчение.",
+                service5_title: "Ортодонтия",
+                service5_desc: "Выравнивание зубов с помощью современных ортодонтических решений, включая брекеты.",
+                service6_title: "Детская стоматология",
+                service6_desc: "Бережный, специализированный уход за детьми для здоровых улыбок с раннего возраста.",
+                from: "от",
+                currency: "сум",
+                contact_title: "Свяжитесь с нами",
+                contact_subtitle: "Мы здесь, чтобы ответить на ваши вопросы и записать на прием",
+                contact_info: "Контактная информация",
+                address: "Адрес",
+                country: "Узбекистан",
+                social_media: "Социальные сети",
+                opening_hours: "Часы работы",
+                monday: "Понедельник",
+                tuesday: "Вторник",
+                wednesday: "Среда",
+                thursday: "Четверг",
+                friday: "Пятница",
+                saturday: "Суббота",
+                sunday: "Воскресенье",
+                emergency_available: "✓ Доступны 24/7 для экстренной помощи",
+                find_us: "Найдите нас",
+                map_subtitle: "Посетите нашу клинику в центре Ташкента",
+                testimonials_title: "Что говорят наши пациенты",
+                testimonials_subtitle: "Реальные отзывы реальных людей",
+                review1: "Я довольна качеством обслуживания, санитарией кабинетов и инструментов. Особенно ценен уровень сервиса.",
+                review2: "Врачи очень опытные и замечательные. Они объясняют свою работу. Я нигде не видела ничего подобного.",
+                review3: "Хорошая клиника. Врачи также приятные и прекрасно выполняют свою работу.",
+                review4: "Они делают все идеально.",
+                footer_clinic: "Стоматологическая клиника",
+                footer_rights: "Все права защищены",
+                footer_tagline: "Премиальная стоматология в Ташкенте"
+            },
+            uz: {
+                nav_home: "Bosh sahifa",
+                nav_services: "Xizmatlar",
+                nav_contact: "Aloqa",
+                nav_reviews: "Sharhlar",
+                hero_title1: "Sizning tabassumingiz,",
+                hero_title2: "Bizning ustuvorligimiz",
+                hero_description: "Toshkentdagi eng tajribali va g'amxo'r mutaxassislar bilan ajoyib stomatologik yordam oling. Biz zamonaviy muhitda jahon darajasidagi davolanishni taqdim etishga intilamiz.",
+                btn_book: "Qabulga yozilish",
+                btn_services: "Bizning xizmatlar",
+                visit_us: "Bugun bizga tashrif buyuring",
+                location: "Manzil",
+                phone: "Telefon",
+                hours: "Ish vaqti",
+                hours_247: "24/7 ochiq<br>Haftaning har kuni",
+                services_title: "Bizning xizmatlar",
+                services_subtitle: "Sizning ehtiyojlaringizga moslashtirilgan keng qamrovli stomatologik yordam",
+                service1_title: "Umumiy stomatologiya",
+                service1_desc: "Og'iz bo'shlig'i salomatligini saqlash va muammolarni erta aniqlash uchun muntazam tekshiruvlar va tozalash.",
+                service2_title: "Kosmetik stomatologiya",
+                service2_desc: "Tishlarni oqartirish, vinirlar va ishonchingizni oshiruvchi kosmetik davolash bilan tabassumingizni o'zgartiring.",
+                service3_title: "Tiklovchi yordam",
+                service3_desc: "Shikastlangan yoki yo'qolgan tishlarga funksiya va estetikani qaytarish uchun plombalar, tojlar va implantlar.",
+                service4_title: "Shoshilinch yordam",
+                service4_desc: "Stomatologik favqulodda holatlar uchun 24/7 mavjud, zarur bo'lganda darhol yordam beradi.",
+                service5_title: "Ortodontiya",
+                service5_desc: "Breket va shaffof tekislagichlar kabi zamonaviy ortodontik yechimlar bilan tishlaringizni tekislang.",
+                service6_title: "Bolalar stomatologiyasi",
+                service6_desc: "Erta yoshdan sog'lom tabassum uchun bolalarga nozik, ixtisoslashtirilgan yordam.",
+                from: "dan",
+                currency: "so'm",
+                contact_title: "Biz bilan bog'laning",
+                contact_subtitle: "Biz savollaringizga javob beramiz va tashrifingizni rejalashtiramiz",
+                contact_info: "Aloqa ma'lumotlari",
+                address: "Manzil",
+                country: "O'zbekiston",
+                social_media: "Ijtimoiy tarmoqlar",
+                opening_hours: "Ish vaqti",
+                monday: "Dushanba",
+                tuesday: "Seshanba",
+                wednesday: "Chorshanba",
+                thursday: "Payshanba",
+                friday: "Juma",
+                saturday: "Shanba",
+                sunday: "Yakshanba",
+                emergency_available: "✓ Shoshilinch yordam uchun 24/7 mavjud",
+                find_us: "Bizni toping",
+                map_subtitle: "Toshkent markazida joylashgan klinikamizga tashrif buyuring",
+                testimonials_title: "Bemorlarimiz nima deydi",
+                testimonials_subtitle: "Haqiqiy odamlarning haqiqiy tajribalari",
+                review1: "Men tajriba sifati, xonalar va asboblarning sanitariyasidan mamnunman. Ayniqsa xizmat darajasi juda qimmatli.",
+                review2: "Shifokorlar juda tajribali va ajoyib. Ular o'z ishlarini tushuntiradilar. Men buni boshqa joyda ko'rmaganman.",
+                review3: "Yaxshi klinika. Shifokorlar ham yoqimli va o'z ishlarini ajoyib bajaradilar.",
+                review4: "Ular hamma narsani mukammal qiladilar.",
+                footer_clinic: "Stomatologiya klinikasi",
+                footer_rights: "Barcha huquqlar himoyalangan",
+                footer_tagline: "Toshkentda premium stomatologiya"
+            }
+        };
+
+        // Language switcher function
+        function changeLanguage(lang) {
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load saved language preference on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            changeLanguage(savedLang);
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Check on load
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
